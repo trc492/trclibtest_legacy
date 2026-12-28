@@ -23,6 +23,7 @@
 package trclib.motor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
@@ -261,5 +262,25 @@ public class TrcMotorTest
         assertEquals(-MAX_VEL, minVel, 1.0e-6);
         assertEquals(-45.0, motor.getPosition(), TOLERANCE);
     }   //suspendProfile
+
+    /**
+     * This test checks that closed-loop control without its PID parameters is reported to the caller, instead of
+     * failing later on the PID control task's thread. It must not change what the motor is doing.
+     */
+    @Test
+    public void missingPidParameters()
+    {
+        // The motor only has position PID parameters.
+        motor.setPower(0.3);
+        assertThrows(IllegalStateException.class, () -> motor.setVelocity(100.0));
+        assertThrows(IllegalStateException.class, () -> motor.setCurrent(1.0));
+        assertEquals(0.3, motor.getPower(), 1e-9);
+
+        motor.setPosition(10.0);
+        SimMotor newMotor = new SimMotor("newMotor");
+        newMotor.setPower(0.3);
+        assertThrows(IllegalStateException.class, () -> newMotor.setPosition(10.0));
+        assertEquals(0.3, newMotor.getPower(), 1e-9);
+    }   //missingPidParameters
 
 }   //class TrcMotorTest
