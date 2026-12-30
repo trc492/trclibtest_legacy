@@ -283,4 +283,39 @@ public class TrcMotorTest
         assertEquals(0.3, newMotor.getPower(), 1e-9);
     }   //missingPidParameters
 
+    /**
+     * This test checks that each soft position limit can be disabled with null while the other one stays. The motor
+     * controller doesn't support soft limits, so TrcMotor checks them.
+     */
+    @Test
+    public void disableSoftPositionLimits()
+    {
+        SimMotor limitMotor = new SimMotor("limitMotor")
+        {
+            @Override
+            public void setMotorRevSoftPositionLimit(Double limit)
+            {
+                throw new UnsupportedOperationException("No soft limits.");
+            }   //setMotorRevSoftPositionLimit
+        };
+
+        limitMotor.position = 20.0;
+        limitMotor.setSoftPositionLimits(null, 10.0, false);
+        limitMotor.setPower(0.3);
+        assertEquals(0.0, limitMotor.getPower(), 1e-9);
+        limitMotor.setPower(-0.3);
+        assertEquals(-0.3, limitMotor.getPower(), 1e-9);
+
+        limitMotor.position = -20.0;
+        limitMotor.setSoftPositionLimits(-10.0, null, false);
+        limitMotor.setPower(-0.3);
+        assertEquals(0.0, limitMotor.getPower(), 1e-9);
+        limitMotor.setPower(0.3);
+        assertEquals(0.3, limitMotor.getPower(), 1e-9);
+
+        limitMotor.setSoftPositionLimits(null, null, false);
+        limitMotor.setPower(-0.3);
+        assertEquals(-0.3, limitMotor.getPower(), 1e-9);
+    }   //disableSoftPositionLimits
+
 }   //class TrcMotorTest
