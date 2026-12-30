@@ -107,17 +107,30 @@ public class TrcWrapValueConverterTest
      */
     private void feed(TrcWrapValueConverter converter, double... readings) throws Exception
     {
+        for (double r: readings)
+        {
+            feedAfter(converter, SAMPLE_INTERVAL, r);
+        }
+    }   //feed
+
+    /**
+     * This method feeds one sensor reading to the converter after a delay, running its task once.
+     *
+     * @param converter specifies the converter.
+     * @param delay specifies the time since the last sample in seconds.
+     * @param newReading specifies the sensor reading.
+     * @throws Exception if the converter task can't be called.
+     */
+    private void feedAfter(TrcWrapValueConverter converter, double delay, double newReading) throws Exception
+    {
         // converterTask is private: it is called through reflection with the arguments TrcTaskMgr would pass.
         Method task = TrcWrapValueConverter.class.getDeclaredMethod(
             "converterTask", TrcTaskMgr.TaskType.class, TrcRobot.RunMode.class, boolean.class);
         task.setAccessible(true);
-        for (double r: readings)
-        {
-            advanceTime(SAMPLE_INTERVAL);
-            reading = r;
-            task.invoke(converter, TrcTaskMgr.TaskType.STANDALONE_TASK, null, false);
-        }
-    }   //feed
+        advanceTime(delay);
+        reading = newReading;
+        task.invoke(converter, TrcTaskMgr.TaskType.STANDALONE_TASK, null, false);
+    }   //feedAfter
 
     /**
      * This method checks that crossovers are counted in both directions without the glitch guard.
@@ -179,6 +192,42 @@ public class TrcWrapValueConverterTest
         feed(converter, 0.85, 0.0, 0.85);
         assertEquals(0, converter.getRotations());
     }   //glitchGuard
+
+    /**
+     * This method checks that the glitch guard counts a real crossover when the task samples much faster than the
+     * sensor reading is refreshed (e.g. from a bulk cache), and still ignores a glitch of a sensor that hasn't moved
+     * for long.
+     *
+     * @throws Exception if the converter task can't be called.
+     */
+    @Test
+    public void glitchGuardWithCachedReadings() throws Exception
+    {
+        final double refreshInterval = 0.02;
+        final int samplesPerRefresh = 20;
+        TrcWrapValueConverter converter = createConverter(0.5);
+        double value = 0.5;
+
+        converter.setMaxSpeed(MAX_SPEED);
+        // Two revolutions forward at half the maximum speed.
+        while (value < 2.5)
+        {
+            value += MAX_SPEED/2.0*refreshInterval;
+            for (int i = 0; i < samplesPerRefresh; i++)
+            {
+                feedAfter(converter, refreshInterval/samplesPerRefresh, value - Math.floor(value));
+            }
+        }
+        assertEquals(2, converter.getRotations());
+        // The sensor stands still, then reads 0 for a moment.
+        for (int i = 0; i < 1000; i++)
+        {
+            feedAfter(converter, 0.001, 0.6);
+        }
+        feedAfter(converter, 0.001, 0.0);
+        feedAfter(converter, 0.001, 0.6);
+        assertEquals(2, converter.getRotations());
+    }   //glitchGuardWithCachedReadings
 
     /**
      * This method checks that the continuous value counts a crossover that the converter task hasn't seen yet.
