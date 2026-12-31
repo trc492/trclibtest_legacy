@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.dataprocessor;
+package trclibtest.dataprocessor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 
+import trclib.dataprocessor.TrcWrapValueConverter;
 import trclib.robotcore.TrcRobot;
 import trclib.robotcore.TrcTaskMgr;
 import trclib.timer.TrcTimer;

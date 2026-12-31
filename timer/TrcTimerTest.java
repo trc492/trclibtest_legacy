@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.timer;
+package trclibtest.timer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -32,6 +32,7 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicLong;
 
 import trclib.robotcore.TrcEvent;
+import trclib.timer.TrcTimer;
 
 /**
  * This class implements JUnit tests for TrcTimer: the platform time source, timer expiration, ordering, cancel
@@ -43,6 +44,8 @@ import trclib.robotcore.TrcEvent;
 public class TrcTimerTest
 {
     private static final double TIMEOUT = 2.0;
+    // TrcTimer keeps time in whole msec, so a timer may expire up to 1 msec early.
+    private static final double RESOLUTION = 0.001;
 
     /**
      * This method returns the seconds elapsed since the given System.nanoTime value.
@@ -86,7 +89,7 @@ public class TrcTimerTest
         timer.set(0.1, event);
         assertTrue(timer.isActive());
         double signalTime = waitForSignal(event, startNanos);
-        assertTrue(signalTime >= 0.1, "signaled early at " + signalTime);
+        assertTrue(signalTime >= 0.1 - RESOLUTION, "signaled early at " + signalTime);
         assertTrue(signalTime < 0.5, "signaled late at " + signalTime);
         assertTrue(timer.hasExpired());
         assertFalse(timer.isActive());
@@ -127,7 +130,9 @@ public class TrcTimerTest
 
         for (int i = 0; i < times.length; i++)
         {
-            assertTrue(signalTimes[i] >= times[i], "timer" + i + " signaled early or not at all: " + signalTimes[i]);
+            assertTrue(
+                signalTimes[i] >= times[i] - RESOLUTION,
+                "timer" + i + " signaled early or not at all: " + signalTimes[i]);
         }
         assertTrue(signalTimes[1] <= signalTimes[2] && signalTimes[2] <= signalTimes[0], "wrong expiration order");
     }   //testTimersExpireInOrder
@@ -157,7 +162,7 @@ public class TrcTimerTest
         timer.set(0.05, event);
         timer.set(0.2, event);
         double signalTime = waitForSignal(event, startNanos);
-        assertTrue(signalTime >= 0.2, "re-armed timer signaled at " + signalTime);
+        assertTrue(signalTime >= 0.2 - RESOLUTION, "re-armed timer signaled at " + signalTime);
         assertFalse(event.isCanceled());
     }   //testRearm
 
@@ -204,7 +209,7 @@ public class TrcTimerTest
             timer.set(0.1, event);
             assertTrue(timer.isActive());
             double signalTime = waitForSignal(event, startNanos);
-            assertTrue(signalTime >= 0.1 && signalTime < 0.5, "signaled at " + signalTime);
+            assertTrue(signalTime >= 0.1 - RESOLUTION && signalTime < 0.5, "signaled at " + signalTime);
             assertFalse(timer.isActive());
         }
         finally

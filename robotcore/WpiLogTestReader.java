@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.robotcore;
+package trclibtest.robotcore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

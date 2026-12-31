@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.controller;
+package trclibtest.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -30,6 +30,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
+
+import trclib.controller.TrcPidController;
 
 /**
  * This class implements JUnit tests for the no-oscillation mode of TrcPidController: it is on target within the

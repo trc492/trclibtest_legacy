@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.robotcore;
+package trclibtest.robotcore;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,6 +34,8 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
+
+import trclib.robotcore.TrcWpiLogWriter;
 
 /**
  * This class implements JUnit tests for TrcWpiLogWriter. The files are read back with WpiLogTestReader, written from

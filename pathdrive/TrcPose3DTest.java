@@ -20,12 +20,15 @@
  * SOFTWARE.
  */
 
-package trclib.pathdrive;
+package trclibtest.pathdrive;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import org.junit.jupiter.api.Test;
+
+import trclib.pathdrive.TrcPose2D;
+import trclib.pathdrive.TrcPose3D;
 
 public class TrcPose3DTest
 {

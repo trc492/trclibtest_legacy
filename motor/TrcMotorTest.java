@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.motor;
+package trclibtest.motor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -33,6 +33,7 @@ import org.junit.jupiter.api.Test;
 import java.lang.reflect.Method;
 
 import trclib.controller.TrcTrapezoidProfile;
+import trclib.motor.TrcMotor;
 import trclib.robotcore.TrcEvent;
 import trclib.robotcore.TrcRobot;
 import trclib.robotcore.TrcTaskMgr;

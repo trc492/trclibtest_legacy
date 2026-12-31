@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.robotcore;
+package trclibtest.robotcore;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -39,6 +39,7 @@ import java.nio.file.Path;
 
 import trclib.pathdrive.TrcPose2D;
 import trclib.pathdrive.TrcPose3D;
+import trclib.robotcore.TrcDataLog;
 import trclib.timer.TrcTimer;
 
 /**

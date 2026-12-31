@@ -20,7 +20,7 @@
  * THE SOFTWARE.
  */
 
-package trclib.pathdrive;
+package trclibtest.pathdrive;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -34,6 +34,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import trclib.pathdrive.TrcPose2D;
 
 /**
  * This class implements JUnit tests to verify the correctness of the

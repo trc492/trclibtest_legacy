@@ -20,9 +20,10 @@
  * SOFTWARE.
  */
 
-package trclib.motor;
+package trclibtest.motor;
 
 import trclib.controller.TrcPidController;
+import trclib.motor.TrcMotor;
 
 /**
  * This class implements a simulated motor for the motor and subsystem tests: a TrcMotor whose position is set by the

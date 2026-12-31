@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.controller;
+package trclibtest.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -28,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+
+import trclib.controller.TrcTrapezoidProfile;
 
 /**
  * This class implements JUnit tests for TrcTrapezoidProfile: the phase times and set points of symmetric,

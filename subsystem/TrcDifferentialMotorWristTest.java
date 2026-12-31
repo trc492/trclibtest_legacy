@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.subsystem;
+package trclibtest.subsystem;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -33,12 +33,13 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 
-import trclib.motor.SimMotor;
 import trclib.motor.TrcMotor;
 import trclib.robotcore.TrcEvent;
 import trclib.robotcore.TrcRobot;
 import trclib.robotcore.TrcTaskMgr;
+import trclib.subsystem.TrcDifferentialMotorWrist;
 import trclib.timer.TrcTimer;
+import trclibtest.motor.SimMotor;
 
 /**
  * This class implements JUnit tests for TrcDifferentialMotorWrist on a simulated wrist: two SimMotors whose positions

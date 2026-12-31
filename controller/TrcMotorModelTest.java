@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-package trclib.controller;
+package trclibtest.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -31,6 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
+
+import trclib.controller.TrcMotorModel;
+import trclib.controller.TrcTrapezoidProfile;
 
 /**
  * This class implements JUnit tests for TrcMotorModel.FitAccumulator: the fit recovers known gains from synthetic
