@@ -44,7 +44,18 @@ public class SimMotor extends TrcMotor
      */
     public SimMotor(String instanceName)
     {
-        super(instanceName);
+        this(instanceName, null);
+    }   //SimMotor
+
+    /**
+     * Constructor: Creates an instance of the object.
+     *
+     * @param instanceName specifies the instance name.
+     * @param sensors specifies external sensors, null if none.
+     */
+    public SimMotor(String instanceName, ExternalSensors sensors)
+    {
+        super(instanceName, sensors);
     }   //SimMotor
 
     //
